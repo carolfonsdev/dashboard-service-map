@@ -2,6 +2,8 @@
 
 Dashboard local para analisar os repositórios do GloboAds e visualizar serviços, endpoints, integrações, fluxo de dados, runtime e informações do Git.
 
+Ao abrir, o dashboard permite usar o snapshot da pasta monitorada. O acesso GitLab está indicado como indisponível até existir uma configuração OAuth aprovada. O perfil e alguns vínculos squad-serviço do modo local são fictícios; não há consulta de permissões reais nessa versão.
+
 O Service Map percorre a pasta de repositórios de forma recursiva, entrando em subpastas e subpastas sem limite fixo de profundidade, até identificar a raiz de um projeto.
 
 ## Estrutura

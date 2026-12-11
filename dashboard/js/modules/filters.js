@@ -1,4 +1,22 @@
 // ── FILTROS ──
+const DEMO_SQUAD_SERVICES={
+  checkout:new Set(["checkout-v2","acompanhamento-compra-tv","checkout","antifraude-api","autorizacao-faturamento"]),
+  campaigns:new Set(["gandalf-bff","legolas-bff","agency-order-tv","creative-sender","media-customization-api","dashboard-affiliates"]),
+  finance:new Set(["afinacao","antecipa","globo-pagamentos-api","globoads-financeiro-api","globoads-financeiro-linear"]),
+  platform:new Set(["admin-globosim","consumer-reserva","email-service-api","globoads-facil-worker","gmid-video-status","java-application-template","manutencao-rp"]),
+};
+let demoSquadFilter="all";
+
+function setDemoSquad(squad,el){
+  demoSquadFilter=squad;
+  document.querySelectorAll("[data-squad]").forEach(b=>{
+    const active=b===el;
+    b.classList.toggle("on",active);
+    b.setAttribute("aria-pressed",String(active));
+  });
+  render();
+}
+
 function toggleInfra(e){
   e.stopPropagation();
   document.getElementById('infraFilters').classList.toggle('open');
@@ -39,6 +57,7 @@ function matches(s){
   if(q&&![s.name,s.ctx,s.type,s.deps].join(" ").toLowerCase().includes(q))return false;
   if(techFilter!=="all"&&!tecnologiasDoServico(s)[techFilter])return false;
   for(const c of connFilters)if(!s.conns.includes(c))return false;
+  if(demoSquadFilter!=="all"&&!DEMO_SQUAD_SERVICES[demoSquadFilter]?.has(s.name))return false;
   return true;
 }
 

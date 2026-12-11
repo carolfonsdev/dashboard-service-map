@@ -22,7 +22,9 @@ function carregarServicos(lista, geradoEm, fonte){
   SERVICES=lista.map(csvRowToSvc);
   maxLoc=Math.max(...SERVICES.map(s=>s.loc),1);
   document.getElementById("stats").style.display="grid";
+  document.getElementById("overviewHeading").style.display="flex";
   document.getElementById("toolbar").style.display="flex";
+  document.getElementById("catalogHeading").style.display="flex";
   document.getElementById("dropZone").classList.remove("show");
   dropVisible=false;
 

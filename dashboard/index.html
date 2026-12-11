@@ -12,13 +12,42 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="shell">
+<main class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-wordmark"><span>globo</span><strong>ads</strong></span>
+      <span class="brand-divider"></span>
+      <span class="brand-product">Service Map</span>
+    </div>
+    <span class="auth-kicker">ACESSO AO ECOSSISTEMA</span>
+    <h1 id="authTitle">Acesse seu mapa de serviços</h1>
+    <p class="auth-intro">Escolha a origem dos dados. Com o GitLab, o mapa poderá ser personalizado pelas suas squads e repositórios.</p>
+    <div class="auth-options">
+      <button class="auth-option auth-option-gitlab" type="button" disabled>
+        <span class="auth-option-mark">GL</span>
+        <span class="auth-option-copy"><strong>Entrar com GitLab</strong><small>Login corporativo ainda não configurado</small></span>
+        <span class="auth-option-state">INDISPONÍVEL</span>
+      </button>
+      <button class="auth-option auth-option-local" id="useLocalSnapshot" type="button">
+        <span class="auth-option-mark">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 014.5 6H10l2 2h7.5A1.5 1.5 0 0121 9.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/><path d="M3 10h18"/></svg>
+        </span>
+        <span class="auth-option-copy"><strong>Usar pasta monitorada</strong><small>Abrir o snapshot local já analisado</small></span>
+        <span class="auth-option-state">LOCAL</span>
+      </button>
+    </div>
+    <p class="auth-footnote">O acesso GitLab requer configuração OAuth aprovada. No modo local, os vínculos de squad são apenas demonstrativos.</p>
+  </div>
+</main>
+
+<div class="shell" inert>
 
   <!-- HEADER -->
   <header>
-    <div class="header-left">
-      <div class="eyebrow">GloboAds · Service Map</div>
-      <h1>Service Map <em>· GloboAds</em></h1>
+    <div class="brand-lockup" aria-label="Globo Ads Service Map">
+      <div class="brand-wordmark"><span>globo</span><strong>ads</strong></div>
+      <span class="brand-divider"></span>
+      <span class="brand-product">Service Map</span>
     </div>
     <div class="header-right">
       <button class="icon-btn" onclick="openSrv()">
@@ -31,6 +60,12 @@
     </div>
   </header>
 
+  <section class="page-intro">
+    <span class="page-intro-kicker">VISÃO DO ECOSSISTEMA</span>
+    <h1>Mapa de serviços</h1>
+    <p class="header-subtitle">Visão consolidada das aplicações, tecnologias e integrações da plataforma GloboAds.</p>
+  </section>
+
   <!-- BANNER de estado — sempre visível, comunica o estado do sistema -->
   <div class="update-banner" id="banner">
     <div class="dot" id="bannerDot"></div>
@@ -41,6 +76,37 @@
     <span class="drop-link" id="dropLink" onclick="toggleDrop()" style="display:none">📂 importar CSV</span>
   </div>
 
+  <section class="access-context" aria-label="Origem dos dados">
+    <div class="demo-profile">
+      <div class="demo-avatar" aria-hidden="true">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 014.5 6H10l2 2h7.5A1.5 1.5 0 0121 9.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/><path d="M3 10h18"/></svg>
+      </div>
+      <div class="demo-identity">
+        <span class="profile-kicker">FONTE ATIVA</span>
+        <strong>Pasta monitorada</strong>
+        <span>Snapshot local · sem autenticação</span>
+      </div>
+      <button class="change-source" id="changeSource" type="button" title="Voltar à seleção da origem">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Trocar origem
+      </button>
+    </div>
+    <div class="demo-squads">
+      <div class="squad-heading">
+        <span>Filtro ilustrativo por squad</span>
+        <span class="demo-badge">DEMO</span>
+      </div>
+      <div class="squad-filters" role="group" aria-label="Filtrar por squad">
+        <button class="squad-pill on" data-squad="all" aria-pressed="true" onclick="setDemoSquad('all',this)">Todas</button>
+        <button class="squad-pill" data-squad="checkout" aria-pressed="false" onclick="setDemoSquad('checkout',this)">Compra</button>
+        <button class="squad-pill" data-squad="campaigns" aria-pressed="false" onclick="setDemoSquad('campaigns',this)">Campanhas</button>
+        <button class="squad-pill" data-squad="finance" aria-pressed="false" onclick="setDemoSquad('finance',this)">Financeiro</button>
+        <button class="squad-pill" data-squad="platform" aria-pressed="false" onclick="setDemoSquad('platform',this)">Plataforma</button>
+      </div>
+    </div>
+    <p class="demo-disclaimer">Vínculos ilustrativos — não representam permissões nem responsabilidades reais. “Todas” mantém o catálogo completo.</p>
+  </section>
+
   <!-- DROP ZONE INLINE (aparece quando clica em "carregar CSV") -->
   <div class="drop-inline" id="dropZone"
     onclick="document.getElementById('csvInput').click()"
@@ -50,8 +116,24 @@
     <div class="drop-inline-sub">ou clique para selecionar · gerado pelo Service Map</div>
   </div>
 
+  <div class="section-heading overview-heading" id="overviewHeading">
+    <div>
+      <span class="section-kicker">VISÃO GERAL</span>
+      <h2>Panorama da plataforma</h2>
+    </div>
+    <span class="section-note">Indicadores do ecossistema GloboAds</span>
+  </div>
+
   <!-- STATS -->
   <div class="stats" id="stats" style="display:none"></div>
+
+  <div class="section-heading catalog-heading" id="catalogHeading">
+    <div>
+      <span class="section-kicker">INVENTÁRIO</span>
+      <h2>Serviços e aplicações</h2>
+    </div>
+    <span class="section-note">Explore o catálogo por tecnologia e infraestrutura</span>
+  </div>
 
   <!-- TOOLBAR -->
   <div class="toolbar" id="toolbar" style="display:none">

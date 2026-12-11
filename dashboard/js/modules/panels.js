@@ -3,33 +3,36 @@ function buildFlow(f){
   if(!f)return'<span class="flow-chip">—</span>';
   return f.split(/→|->/).map((s,i,a)=>`<span class="flow-chip">${s.trim()}</span>${i<a.length-1?'<span class="flow-arr">→</span>':""}`).join(" ");
 }
+function formatSummary(text){
+  return esc(text).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+}
 function openPanel(name){
   const s=SERVICES.find(x=>x.name===name);if(!s)return;
   activeCard=name;render();
   const TC=isDark()?TC_D:TC_L;
   const color=TC[s.typeKey]||"#888";
   const vol=Math.round((s.loc/maxLoc)*100);
-  const badges=s.conns.map(c=>`<span class="badge ${CC[c]||"b-grpc"}">${CI[c]||""} ${c}</span>`).join("");
-  document.getElementById("pIcon").style.background=color+"18";
-  document.getElementById("pIcon").textContent=TI[s.typeKey]||"⚙️";
+  const badges=s.conns.map(c=>`<span class="badge ${CC[c]||"b-grpc"}">${c}</span>`).join("");
+  document.getElementById("pIcon").style.background=color;
+  document.getElementById("pIcon").textContent="";
   document.getElementById("pTitle").textContent=s.name;
   document.getElementById("pSub").textContent=`${s.type} · ${s.disk}`;
   document.getElementById("panelBody").innerHTML=`
+    ${s.ctx?`<div class="service-summary"><div class="summary-label">resumo</div><div class="ctx-text">${formatSummary(s.ctx)}</div></div>`:""}
     <div class="metrics">
-      <div class="metric"><div class="metric-n">${s.loc.toLocaleString()}</div><div class="metric-l">linhas de código</div></div>
-      <div class="metric"><div class="metric-n">${s.endpoints}</div><div class="metric-l">endpoints REST</div></div>
-      <div class="metric"><div class="metric-n">${s.files}</div><div class="metric-l">arquivos produção</div></div>
+      <div class="metric"><div class="metric-n">${s.loc.toLocaleString()}</div><div class="metric-l">linhas</div></div>
+      <div class="metric"><div class="metric-n">${s.endpoints}</div><div class="metric-l">endpoints</div></div>
+      <div class="metric"><div class="metric-n">${s.files}</div><div class="metric-l">arquivos prod.</div></div>
       <div class="metric"><div class="metric-n">${s.tests}</div><div class="metric-l">testes</div></div>
     </div>
     <div class="vol-panel">
       <div class="vol-panel-track"><div class="vol-panel-fill" style="width:${vol}%"></div></div>
-      <div class="vol-lbl"><span>volume relativo</span><span>${vol}% do maior serviço</span></div>
+      <div class="vol-lbl"><span>Volume de código</span><span>${vol}% do maior serviço</span></div>
     </div>
-    ${quickFacts(s)}
-    ${s.conns.length?`<div class="psec"><div class="psec-title">integrações</div><div class="badge-list">${badges}</div></div>`:""}
     ${s.flow?`<div class="psec"><div class="psec-title">fluxo de dados</div><div class="flow-wrap">${buildFlow(s.flow)}</div></div>`:""}
+    ${s.conns.length?`<div class="psec"><div class="psec-title">integrações</div><div class="badge-list">${badges}</div></div>`:""}
+    ${quickFacts(s)}
     ${depthSections(s)}
-    ${s.ctx?`<div class="psec"><div class="psec-title">o que ela faz</div><div class="ctx-text">${s.ctx}</div></div>`:""}
     ${s.analogy?`<div class="psec"><div class="psec-title">analogia</div><div class="analogy-box"><strong>💡 Como lembrar</strong>${s.analogy}</div></div>`:""}
   `;
   document.getElementById("overlay").classList.add("show");

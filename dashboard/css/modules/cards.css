@@ -1,23 +1,25 @@
 /* ── GRID & CARDS ── */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 8px
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 12px
 }
 
 .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--r);
+    border-radius: 10px;
     cursor: pointer;
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: border-color .15s, box-shadow .15s, transform .12s
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease
 }
 
 .card:hover {
     border-color: var(--border-hover);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 6px 18px rgba(48, 61, 112, .07);
     transform: translateY(-1px)
 }
 
@@ -27,21 +29,7 @@
 }
 
 .card-top {
-    padding: 13px 14px 9px;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start
-}
-
-.card-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0
+    padding: 15px 16px 10px
 }
 
 .card-meta {
@@ -50,119 +38,115 @@
 }
 
 .card-name {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-bottom: 1px
+    margin-bottom: 3px
 }
 
 .card-type {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text-muted)
-}
-
-.card-badges {
-    padding: 8px 14px 8px;
-    display: flex;
-    gap: 3px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-}
-
-.badge {
-    font-size: 10px;
-    font-weight: 500;
-    padding: 2px 7px;
-    border-radius: 100px;
-    border: 1px solid;
-    font-family: 'JetBrains Mono', monospace;
-    white-space: nowrap
-}
-
-.b-kafka {
-    color: var(--kafka);
-    background: var(--kafka-bg);
-    border-color: var(--kafka-bd)
-}
-
-.b-pubsub {
-    color: var(--pubsub);
-    background: var(--pubsub-bg);
-    border-color: var(--pubsub-bd)
-}
-
-.b-redis {
-    color: var(--redis);
-    background: var(--redis-bg);
-    border-color: var(--redis-bd)
-}
-
-.b-sql {
-    color: var(--sql);
-    background: var(--sql-bg);
-    border-color: var(--sql-bd)
-}
-
-.b-mongo {
-    color: var(--mongo);
-    background: var(--mongo-bg);
-    border-color: var(--mongo-bd)
-}
-
-.b-gcs {
-    color: var(--gcs);
-    background: var(--gcs-bg);
-    border-color: var(--gcs-bd)
-}
-
-.b-feign {
-    color: var(--feign);
-    background: var(--feign-bg);
-    border-color: var(--feign-bd)
-}
-
-.b-grpc {
-    color: var(--grpc);
-    background: var(--grpc-bg);
-    border-color: var(--grpc-bd)
-}
-
-.card-nums {
-    padding: 8px 14px 8px;
-    display: flex;
-    gap: 12px
-}
-
-.num {
     font-size: 11px;
     color: var(--text-muted)
 }
 
+.card-badges {
+    padding: 2px 16px 12px;
+    display: flex;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+    max-height: 40px;
+    overflow: hidden
+}
+
+.card .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 1px 0;
+    border: 0;
+    background: transparent;
+    white-space: nowrap
+}
+
+.card .badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--border-hover)
+}
+
+.card .b-kafka::before {
+    background: var(--kafka)
+}
+
+.card .b-pubsub::before {
+    background: var(--pubsub)
+}
+
+.card .b-redis::before {
+    background: var(--redis)
+}
+
+.card .b-sql::before {
+    background: var(--sql)
+}
+
+.card .b-mongo::before {
+    background: var(--mongo)
+}
+
+.card .b-gcs::before {
+    background: var(--gcs)
+}
+
+.card .b-feign::before {
+    background: var(--feign)
+}
+
+.card .b-grpc::before {
+    background: var(--grpc)
+}
+
+.card-nums {
+    padding: 10px 16px 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: auto;
+    border-top: 1px solid var(--border)
+}
+
+.num {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap
+}
+
 .num b {
     color: var(--text);
-    font-weight: 500
-}
-
-.vol-bar {
-    height: 2px;
-    background: var(--border);
-    margin: 20px 14px 30px;
-}
-
-.vol-fill {
-    height: 100%;
-    background: var(--accent);
-    opacity: .35;
-    border-radius: 2px
+    font-weight: 600;
+    margin-right: 2px
 }
 
 .empty {
     grid-column: 1/-1;
     text-align: center;
-    padding: 4rem;
+    padding: 4rem 1.5rem;
     color: var(--text-muted)
+}
+
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 10px
+    }
 }

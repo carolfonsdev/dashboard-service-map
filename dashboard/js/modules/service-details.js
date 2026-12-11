@@ -9,23 +9,25 @@ function relacoes(s) {
 function nomeChip(x) { return `<button class="rel-chip" onclick="openPanel('${x.replace(/'/g, "\\'")}')">${esc(x)}</button>`; }
 function quickFacts(s) {
   const obs = [/actuator/i.test(s.deps) && "Actuator (health)", /springdoc|swagger/i.test(s.deps) && "Swagger/OpenAPI", /opentelemetry/i.test(s.deps) && "OpenTelemetry"].filter(Boolean).join(", ");
-  const f = [["runtime", s.runtime], ["porta", s.port], ["observab.", obs], ["branch", s.gitBranch], ["último commit", s.gitCommit]].filter(x => x[1]);
+  const f = [["runtime", s.runtime], ["porta", s.port], ["observabilidade", obs], ["branch", s.gitBranch], ["último commit", s.gitCommit]].filter(x => x[1]);
   let g = f.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-  return g ? `<dl class="facts">${g}</dl>` : "";
+  return g ? `<div class="psec"><div class="psec-title">ambiente e repositório</div><dl class="facts">${g}</dl></div>` : "";
 }
 function depthSections(s) {
   let o = "";
   const { chama, chamadoPor } = relacoes(s);
   if (chama.length || chamadoPor.length) {
     o += `<div class="psec"><div class="psec-title">relações</div>`;
-    if (chama.length) o += `<div class="rel-lbl">chama (${chama.length})</div><div>${chama.map(c => c.svc ? nomeChip(c.svc.name) : `<span class="rel-chip" title="não é um dos repos analisados">${esc(c.n)}</span>`).join("")}</div>`;
-    if (chamadoPor.length) o += `<div class="rel-lbl" style="margin-top:8px">é chamado por (${chamadoPor.length})</div><div>${chamadoPor.map(c => nomeChip(c.name)).join("")}</div>`;
+    const listaRelacoes = (titulo, itens, chip) => itens.length
+      ? `<div class="relation-group"><div class="rel-lbl">${titulo} (${itens.length})</div><div class="relation-items">${itens.map(chip).join("")}</div></div>`
+      : "";
+    o += listaRelacoes("chama", chama, c => c.svc ? nomeChip(c.svc.name) : `<span class="rel-chip" title="não é um dos repos analisados">${esc(c.n)}</span>`);
+    o += listaRelacoes("chamado por", chamadoPor, c => nomeChip(c.name));
     o += `</div>`;
   }
   if (s.epList.length) {
     const ep = e => { const [m, ...r] = e.split(" "); return `<div class="ep"><span class="ep-m ep-${esc(m)}">${esc(m)}</span><span>${esc(r.join(" "))}</span></div>`; };
-    const top = s.epList.slice(0, 8).map(ep).join(""), rest = s.epList.slice(8);
-    o += `<div class="psec"><div class="psec-title">endpoints (${s.epList.length})</div>${top}${rest.length ? `<details class="more"><summary>ver mais ${rest.length}</summary>${rest.map(ep).join("")}</details>` : ""}</div>`;
+    o += `<div class="psec"><div class="psec-title">endpoints (${s.epList.length})</div>${s.epList.map(ep).join("")}</div>`;
   }
   return o;
 }
